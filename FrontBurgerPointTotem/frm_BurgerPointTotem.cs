@@ -1,3 +1,5 @@
+using BackBurgerPointTotem.Model;
+using FrontBurgerPointTotem.Parts;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -19,6 +21,15 @@ namespace FrontBurgerPointTotem
 
         private void frm_BurgerPointTotem_Load(object sender, EventArgs e)
         {
+            List<Produto> produtos = BackBurgerPointTotem.Repository.ProdutoRepository.ListarTodosProdutos();
+
+            foreach (Produto produto in produtos)
+            {
+                ctr_CardProduto cardProduto = new ctr_CardProduto(produto);
+
+                flp_Produtos.Controls.Add(cardProduto);
+            }
+
             fpl_ItensPedidos.Visible = false;
         }
 

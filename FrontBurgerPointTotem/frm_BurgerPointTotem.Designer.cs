@@ -30,7 +30,7 @@ namespace FrontBurgerPointTotem
         /// </summary>
         private void InitializeComponent()
         {
-            flowLayoutPanel1 = new FlowLayoutPanel();
+            flp_Produtos = new FlowLayoutPanel();
             pnl_Cabecalho = new Panel();
             label5 = new Label();
             panel1 = new Panel();
@@ -42,6 +42,7 @@ namespace FrontBurgerPointTotem
             label7 = new Label();
             panel2 = new Panel();
             panel3 = new Panel();
+            label12 = new Label();
             fpl_ItensPedidos = new FlowLayoutPanel();
             button1 = new Button();
             lbl_ValorTotal = new Label();
@@ -55,7 +56,6 @@ namespace FrontBurgerPointTotem
             btn_FiltroAcompanhamentos = new Button();
             btn_FiltroBebidas = new Button();
             btn_FiltroSobremesas = new Button();
-            label12 = new Label();
             pnl_Cabecalho.SuspendLayout();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -63,14 +63,14 @@ namespace FrontBurgerPointTotem
             pnl_ItensPedidosVazio.SuspendLayout();
             SuspendLayout();
             // 
-            // flowLayoutPanel1
+            // flp_Produtos
             // 
-            flowLayoutPanel1.AutoScroll = true;
-            flowLayoutPanel1.Location = new Point(27, 234);
-            flowLayoutPanel1.Margin = new Padding(4, 3, 4, 3);
-            flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(720, 509);
-            flowLayoutPanel1.TabIndex = 0;
+            flp_Produtos.AutoScroll = true;
+            flp_Produtos.Location = new Point(27, 234);
+            flp_Produtos.Margin = new Padding(4, 3, 4, 3);
+            flp_Produtos.Name = "flp_Produtos";
+            flp_Produtos.Size = new Size(720, 509);
+            flp_Produtos.TabIndex = 0;
             // 
             // pnl_Cabecalho
             // 
@@ -205,6 +205,17 @@ namespace FrontBurgerPointTotem
             panel3.Name = "panel3";
             panel3.Size = new Size(53, 26);
             panel3.TabIndex = 16;
+            // 
+            // label12
+            // 
+            label12.AutoSize = true;
+            label12.Font = new Font("Arial", 9F, FontStyle.Bold);
+            label12.ForeColor = Color.FromArgb(23, 32, 88);
+            label12.Location = new Point(4, 5);
+            label12.Name = "label12";
+            label12.Size = new Size(45, 15);
+            label12.TabIndex = 0;
+            label12.Text = "0 itens";
             // 
             // fpl_ItensPedidos
             // 
@@ -354,17 +365,6 @@ namespace FrontBurgerPointTotem
             btn_FiltroSobremesas.Text = "Sobremesas";
             btn_FiltroSobremesas.UseVisualStyleBackColor = true;
             // 
-            // label12
-            // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Arial", 9F, FontStyle.Bold);
-            label12.ForeColor = Color.FromArgb(23, 32, 88);
-            label12.Location = new Point(4, 5);
-            label12.Name = "label12";
-            label12.Size = new Size(45, 15);
-            label12.TabIndex = 0;
-            label12.Text = "0 itens";
-            // 
             // frm_BurgerPointTotem
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -380,7 +380,7 @@ namespace FrontBurgerPointTotem
             Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(pnl_Cabecalho);
-            Controls.Add(flowLayoutPanel1);
+            Controls.Add(flp_Produtos);
             Margin = new Padding(4, 3, 4, 3);
             Name = "frm_BurgerPointTotem";
             StartPosition = FormStartPosition.CenterScreen;
@@ -402,7 +402,7 @@ namespace FrontBurgerPointTotem
 
         #endregion
 
-        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.FlowLayoutPanel flp_Produtos;
         private System.Windows.Forms.Panel pnl_Cabecalho;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.Label label2;

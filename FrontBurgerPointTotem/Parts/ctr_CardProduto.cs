@@ -1,4 +1,5 @@
-﻿using System;
+﻿using BackBurgerPointTotem.Model;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -15,6 +16,19 @@ namespace FrontBurgerPointTotem.Parts
         public ctr_CardProduto()
         {
             InitializeComponent();
+        }
+
+        public ctr_CardProduto(Produto produto) 
+        {
+            InitializeComponent();
+
+            if (produto != null)
+            {
+                lbl_Nome.Text = produto.Nome;
+                lbl_Descricao.Text = produto.Descricao;
+                lbl_Preco.Text = produto.Preco.ToString("C2");
+                pic_ImagemProduto.ImageLocation = produto.ImagemUrl;
+            }
         }
     }
 }
