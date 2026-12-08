@@ -12,4 +12,8 @@
     <ProjectReference Include="..\BackBurgerPointTotem\BackBurgerPointTotem.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="img\" />
+  </ItemGroup>
+
 </Project>

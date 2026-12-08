@@ -27,7 +27,11 @@ namespace FrontBurgerPointTotem.Parts
                 lbl_Nome.Text = produto.Nome;
                 lbl_Descricao.Text = produto.Descricao;
                 lbl_Preco.Text = produto.Preco.ToString("C2");
-                pic_ImagemProduto.ImageLocation = produto.ImagemUrl;
+
+                if (!string.IsNullOrWhiteSpace(produto.ImagemUrl))
+                {
+                    this.pic_ImagemProduto.Image = System.Drawing.Image.FromFile(produto.ImagemUrl);
+                }
             }
         }
     }
