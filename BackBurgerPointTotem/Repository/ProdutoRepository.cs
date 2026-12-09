@@ -12,23 +12,6 @@ namespace BackBurgerPointTotem.Repository
 {
     public class ProdutoRepository
     {
-        public static Produto? ListarProdutoPorId(int id)
-        {
-            string sql = "sp_listar_produto_por_id";
-
-            using (var cmd = new MySqlCommand(sql))
-            {
-                cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@p_id", id);
-
-                using (var reader = Banco.ExecutarConsulta(cmd))
-                {
-                    Produto produtoBanco = MapearProduto(reader);
-                }
-            }
-            return null;
-        }
-
         public static List<Produto> ListarTodosProdutos()
         {
             string sql = "sp_listar_todos_produtos";

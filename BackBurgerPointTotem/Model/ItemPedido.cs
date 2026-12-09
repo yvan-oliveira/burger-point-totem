@@ -22,6 +22,15 @@ namespace BackBurgerPointTotem.Model
         public decimal PrecoUnitario { get => _precoUnitario; set => _precoUnitario = value; }
         public decimal Subtotal { get => _subtotal; set => _subtotal = value; }
 
+        public ItemPedido(int pedidoId, int produtoId, int quantidade, decimal precoUnitario, decimal subtotal)
+        {
+            PedidoId = pedidoId;
+            ProdutoId = produtoId;
+            Quantidade = quantidade;
+            PrecoUnitario = precoUnitario;
+            Subtotal = subtotal;
+        }
+
         public ItemPedido(int id, int pedidoId, int produtoId, int quantidade, decimal precoUnitario, decimal subtotal)
         {
             Id = id;

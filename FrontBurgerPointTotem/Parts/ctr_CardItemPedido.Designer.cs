@@ -51,11 +51,11 @@
             // lbl_Subtotal
             // 
             lbl_Subtotal.AutoSize = true;
-            lbl_Subtotal.Font = new Font("Arial Rounded MT Bold", 8.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            lbl_Subtotal.Location = new Point(271, 23);
+            lbl_Subtotal.Font = new Font("Arial Rounded MT Bold", 10.25F);
+            lbl_Subtotal.Location = new Point(241, 19);
             lbl_Subtotal.Margin = new Padding(4, 0, 4, 0);
             lbl_Subtotal.Name = "lbl_Subtotal";
-            lbl_Subtotal.Size = new Size(29, 12);
+            lbl_Subtotal.Size = new Size(35, 16);
             lbl_Subtotal.TabIndex = 1;
             lbl_Subtotal.Text = "0,00";
             // 
@@ -128,7 +128,7 @@
             Controls.Add(lbl_NomeProduto);
             Margin = new Padding(0);
             Name = "ctr_CardItemPedido";
-            Size = new Size(338, 100);
+            Size = new Size(306, 100);
             Load += ctr_CardItemPedido_Load;
             ResumeLayout(false);
             PerformLayout();

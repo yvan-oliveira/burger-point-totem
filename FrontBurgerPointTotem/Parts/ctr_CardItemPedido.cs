@@ -1,9 +1,11 @@
 ﻿using BackBurgerPointTotem.Model;
+using BackBurgerPointTotem.Repository;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -29,9 +31,24 @@ namespace FrontBurgerPointTotem.Parts
             Quantidade = Convert.ToInt32(quantidadeProduto);
         }
 
+
         private void ctr_CardItemPedido_Load(object sender, EventArgs e)
         {
             AtualizarExibicao();
+        }
+
+        public void CadastrarItemPedido(int idPedido)
+        {
+            // obtem o subtotal arredondado com 2 casas decimais
+            decimal subtotal = Math.Round(
+                    Produto.Preco * Quantidade,
+                    2,
+                    MidpointRounding.AwayFromZero
+                );
+
+            ItemPedido itemPedido = new ItemPedido(idPedido, Produto.Id, Quantidade, Produto.Preco, subtotal);
+
+            ItemPedidoRepository.InserirItemPedido(itemPedido);
         }
 
         private void AtualizarExibicao()

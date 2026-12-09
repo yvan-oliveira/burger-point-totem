@@ -1,14 +1,9 @@
 using BackBurgerPointTotem.Model;
+using BackBurgerPointTotem.Repository;
+using backUrbanPark.Repository;
 using FrontBurgerPointTotem.Parts;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Globalization;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace FrontBurgerPointTotem
 {
@@ -55,7 +50,7 @@ namespace FrontBurgerPointTotem
                 fpl_ItensPedidos.Visible = true;
                 pnl_ItensPedidosVazio.Visible = false;
 
-                lbl_TotalItens.Text = _totalItens.ToString();
+                lbl_TotalItens.Text = $"{_totalItens.ToString()} itens";
                 lbl_ValorTotal.Text = _valorTotal.ToString("C2");
 
                 btn_ConfirmarPedido.BackColor = Color.FromArgb(27, 118, 80);
@@ -66,7 +61,7 @@ namespace FrontBurgerPointTotem
                 fpl_ItensPedidos.Visible = false;
                 pnl_ItensPedidosVazio.Visible = true;
 
-                lbl_TotalItens.Text = "0";
+                lbl_TotalItens.Text = "0 itens";
                 lbl_ValorTotal.Text = "R$ 0,00";
 
                 btn_ConfirmarPedido.BackColor = Color.FromArgb(184, 193, 204);
@@ -104,29 +99,100 @@ namespace FrontBurgerPointTotem
             ExibirProdutos(filtrados);
         }
 
+        public void RedefinirFundoDosFiltros()
+        {
+            btn_FiltroTodos.BackColor = Color.White;
+            btn_FiltroTodos.ForeColor = Color.Black;
+
+            btn_FiltroLanches.BackColor = Color.White;
+            btn_FiltroLanches.ForeColor = Color.Black;
+
+            btn_FiltroAcompanhamentos.BackColor = Color.White;
+            btn_FiltroAcompanhamentos.ForeColor = Color.Black;
+
+            btn_FiltroBebidas.BackColor = Color.White;
+            btn_FiltroBebidas.ForeColor = Color.Black;
+
+            btn_FiltroSobremesas.BackColor = Color.White;
+            btn_FiltroSobremesas.ForeColor = Color.Black;
+        }
+
         private void btn_FiltroTodos_Click(object sender, EventArgs e)
         {
             ExibirProdutos(_todosProdutos);
+            RedefinirFundoDosFiltros();
+            btn_FiltroTodos.BackColor = Color.FromArgb(23, 32, 51);
+            btn_FiltroTodos.ForeColor = Color.White;
         }
 
         private void btn_FiltroLanches_Click(object sender, EventArgs e)
         {
             FiltrarPorCategoria("Lanches");
+            RedefinirFundoDosFiltros();
+            btn_FiltroLanches.BackColor = Color.FromArgb(23, 32, 51);
+            btn_FiltroLanches.ForeColor = Color.White;
         }
 
         private void btn_FiltroAcompanhamentos_Click(object sender, EventArgs e)
         {
             FiltrarPorCategoria("Acompanhamentos");
+            RedefinirFundoDosFiltros();
+            btn_FiltroAcompanhamentos.BackColor = Color.FromArgb(23, 32, 51);
+            btn_FiltroAcompanhamentos.ForeColor = Color.White;
         }
 
         private void btn_FiltroBebidas_Click(object sender, EventArgs e)
         {
             FiltrarPorCategoria("Bebidas");
+            RedefinirFundoDosFiltros();
+            btn_FiltroBebidas.BackColor = Color.FromArgb(23, 32, 51);
+            btn_FiltroBebidas.ForeColor = Color.White;
         }
 
         private void btn_FiltroSobremesas_Click(object sender, EventArgs e)
         {
             FiltrarPorCategoria("Sobremesas");
+            RedefinirFundoDosFiltros();
+            btn_FiltroSobremesas.BackColor = Color.FromArgb(23, 32, 51);
+            btn_FiltroSobremesas.ForeColor = Color.White;
+        }
+
+        private void btn_ConfirmarPedido_Click(object sender, EventArgs e)
+        {
+            // garante que o valor que vem do lbl no formato R$ 2,50 (str) para decimal com 2 casas
+            if (decimal.TryParse(lbl_ValorTotal.Text, NumberStyles.Currency, CultureInfo.GetCultureInfo("pt-BR"), out decimal valor))
+            {
+                _valorTotal = Math.Round(valor, 2, MidpointRounding.AwayFromZero);
+            }
+
+            if (itensPedidos.Count == 0)
+            {
+                MessageBox.Show("Adicione um item para confirmar", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Pedido novoPedido = new Pedido(DateTime.Now, _valorTotal);
+
+            int idPedido = PedidoRepository.InserirPedidoComRetornoId(novoPedido);
+
+            if (idPedido == -1)
+            {
+                MessageBox.Show("Erro de Banco de Dados", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            foreach (var item in itensPedidos)
+            {
+                item.CadastrarItemPedido(idPedido);
+            }
+
+            itensPedidos.Clear();
+
+            MessageBox.Show($"Pedido confirmado com sucesso", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            MessageBox.Show($"id pedido gerado: {idPedido}", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            AtualizarItensPedidos();
         }
 
         private void pnl_ItensPedidosVazio_Paint(object sender, PaintEventArgs e)

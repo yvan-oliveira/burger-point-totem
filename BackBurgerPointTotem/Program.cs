@@ -6,7 +6,7 @@ namespace BackBurgerPointTotem
     {
         static void Main(string[] args)
         {
-            Banco.TestarConexao();
+            
         }
     }
 }
