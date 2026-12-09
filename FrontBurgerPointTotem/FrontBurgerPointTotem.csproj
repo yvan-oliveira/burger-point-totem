@@ -9,11 +9,53 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="img\batata-frita.png" />
+    <None Remove="img\brownie.png" />
+    <None Remove="img\burger-classico.png" />
+    <None Remove="img\cheeseburger.png" />
+    <None Remove="img\chicken-crispy.png" />
+    <None Remove="img\milk-shake.png" />
+    <None Remove="img\onion-rings.png" />
+    <None Remove="img\refrigerante.png" />
+    <None Remove="img\sorvete.png" />
+    <None Remove="img\x-bacon.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\BackBurgerPointTotem\BackBurgerPointTotem.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="img\" />
+    <Content Include="img\batata-frita.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\brownie.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\burger-classico.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\cheeseburger.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\chicken-crispy.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\milk-shake.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\onion-rings.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\refrigerante.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\sorvete.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="img\x-bacon.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>

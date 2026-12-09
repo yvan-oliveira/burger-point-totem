@@ -28,107 +28,107 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.pic_ImagemProduto = new System.Windows.Forms.PictureBox();
-            this.lbl_Nome = new System.Windows.Forms.Label();
-            this.lbl_Descricao = new System.Windows.Forms.Label();
-            this.lbl_Preco = new System.Windows.Forms.Label();
-            this.nud_Quantidade = new System.Windows.Forms.NumericUpDown();
-            this.btn_Adicionar = new System.Windows.Forms.Button();
-            ((System.ComponentModel.ISupportInitialize)(this.pic_ImagemProduto)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nud_Quantidade)).BeginInit();
-            this.SuspendLayout();
+            pic_ImagemProduto = new PictureBox();
+            lbl_Nome = new Label();
+            lbl_Descricao = new Label();
+            lbl_Preco = new Label();
+            nud_Quantidade = new NumericUpDown();
+            btn_Adicionar = new Button();
+            ((System.ComponentModel.ISupportInitialize)pic_ImagemProduto).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nud_Quantidade).BeginInit();
+            SuspendLayout();
             // 
             // pic_ImagemProduto
             // 
-            this.pic_ImagemProduto.Location = new System.Drawing.Point(-1, -1);
-            this.pic_ImagemProduto.Name = "pic_ImagemProduto";
-            this.pic_ImagemProduto.Size = new System.Drawing.Size(201, 89);
-            this.pic_ImagemProduto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
-            this.pic_ImagemProduto.TabIndex = 0;
-            this.pic_ImagemProduto.TabStop = false;
+            pic_ImagemProduto.Location = new Point(-1, -1);
+            pic_ImagemProduto.Margin = new Padding(4, 3, 4, 3);
+            pic_ImagemProduto.Name = "pic_ImagemProduto";
+            pic_ImagemProduto.Size = new Size(234, 103);
+            pic_ImagemProduto.SizeMode = PictureBoxSizeMode.Zoom;
+            pic_ImagemProduto.TabIndex = 0;
+            pic_ImagemProduto.TabStop = false;
             // 
             // lbl_Nome
             // 
-            this.lbl_Nome.AutoSize = true;
-            this.lbl_Nome.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
-            this.lbl_Nome.Location = new System.Drawing.Point(13, 91);
-            this.lbl_Nome.Name = "lbl_Nome";
-            this.lbl_Nome.Size = new System.Drawing.Size(135, 20);
-            this.lbl_Nome.TabIndex = 1;
-            this.lbl_Nome.Text = "Nome do Produto";
+            lbl_Nome.AutoSize = true;
+            lbl_Nome.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
+            lbl_Nome.Location = new Point(15, 105);
+            lbl_Nome.Margin = new Padding(4, 0, 4, 0);
+            lbl_Nome.Name = "lbl_Nome";
+            lbl_Nome.Size = new Size(135, 20);
+            lbl_Nome.TabIndex = 1;
+            lbl_Nome.Text = "Nome do Produto";
             // 
             // lbl_Descricao
             // 
-            this.lbl_Descricao.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lbl_Descricao.ForeColor = System.Drawing.Color.DimGray;
-            this.lbl_Descricao.Location = new System.Drawing.Point(13, 113);
-            this.lbl_Descricao.Name = "lbl_Descricao";
-            this.lbl_Descricao.Size = new System.Drawing.Size(167, 30);
-            this.lbl_Descricao.TabIndex = 2;
-            this.lbl_Descricao.Text = "Descrição detalhada dos ingredientes do produto.";
+            lbl_Descricao.Font = new Font("Segoe UI", 9F);
+            lbl_Descricao.ForeColor = Color.DimGray;
+            lbl_Descricao.Location = new Point(15, 130);
+            lbl_Descricao.Margin = new Padding(4, 0, 4, 0);
+            lbl_Descricao.Name = "lbl_Descricao";
+            lbl_Descricao.Size = new Size(195, 35);
+            lbl_Descricao.TabIndex = 2;
+            lbl_Descricao.Text = "Descrição detalhada dos ingredientes do produto.";
             // 
             // lbl_Preco
             // 
-            this.lbl_Preco.AutoSize = true;
-            this.lbl_Preco.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
-            this.lbl_Preco.ForeColor = System.Drawing.Color.Black;
-            this.lbl_Preco.Location = new System.Drawing.Point(13, 152);
-            this.lbl_Preco.Name = "lbl_Preco";
-            this.lbl_Preco.Size = new System.Drawing.Size(64, 21);
-            this.lbl_Preco.TabIndex = 3;
-            this.lbl_Preco.Text = "R$ 0,00";
+            lbl_Preco.AutoSize = true;
+            lbl_Preco.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
+            lbl_Preco.ForeColor = Color.Black;
+            lbl_Preco.Location = new Point(15, 175);
+            lbl_Preco.Margin = new Padding(4, 0, 4, 0);
+            lbl_Preco.Name = "lbl_Preco";
+            lbl_Preco.Size = new Size(64, 21);
+            lbl_Preco.TabIndex = 3;
+            lbl_Preco.Text = "R$ 0,00";
             // 
             // nud_Quantidade
             // 
-            this.nud_Quantidade.Font = new System.Drawing.Font("Segoe UI", 10F);
-            this.nud_Quantidade.Location = new System.Drawing.Point(13, 190);
-            this.nud_Quantidade.Minimum = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
-            this.nud_Quantidade.Name = "nud_Quantidade";
-            this.nud_Quantidade.Size = new System.Drawing.Size(36, 25);
-            this.nud_Quantidade.TabIndex = 4;
-            this.nud_Quantidade.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.nud_Quantidade.Value = new decimal(new int[] {
-            1,
-            0,
-            0,
-            0});
+            nud_Quantidade.Font = new Font("Segoe UI", 10F);
+            nud_Quantidade.Location = new Point(15, 219);
+            nud_Quantidade.Margin = new Padding(4, 3, 4, 3);
+            nud_Quantidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            nud_Quantidade.Name = "nud_Quantidade";
+            nud_Quantidade.Size = new Size(42, 25);
+            nud_Quantidade.TabIndex = 4;
+            nud_Quantidade.TextAlign = HorizontalAlignment.Center;
+            nud_Quantidade.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // btn_Adicionar
             // 
-            this.btn_Adicionar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(235)))), ((int)(((byte)(161)))), ((int)(((byte)(52)))));
-            this.btn_Adicionar.FlatAppearance.BorderSize = 0;
-            this.btn_Adicionar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btn_Adicionar.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.btn_Adicionar.ForeColor = System.Drawing.Color.Black;
-            this.btn_Adicionar.Location = new System.Drawing.Point(56, 190);
-            this.btn_Adicionar.Name = "btn_Adicionar";
-            this.btn_Adicionar.Size = new System.Drawing.Size(124, 25);
-            this.btn_Adicionar.TabIndex = 5;
-            this.btn_Adicionar.Text = "Adicionar";
-            this.btn_Adicionar.UseVisualStyleBackColor = false;
+            btn_Adicionar.BackColor = Color.FromArgb(235, 161, 52);
+            btn_Adicionar.FlatAppearance.BorderSize = 0;
+            btn_Adicionar.FlatStyle = FlatStyle.Flat;
+            btn_Adicionar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btn_Adicionar.ForeColor = Color.Black;
+            btn_Adicionar.Location = new Point(65, 219);
+            btn_Adicionar.Margin = new Padding(4, 3, 4, 3);
+            btn_Adicionar.Name = "btn_Adicionar";
+            btn_Adicionar.Size = new Size(145, 29);
+            btn_Adicionar.TabIndex = 5;
+            btn_Adicionar.Text = "Adicionar";
+            btn_Adicionar.UseVisualStyleBackColor = false;
+            btn_Adicionar.Click += btn_Adicionar_Click;
             // 
             // ctr_CardProduto
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
-            this.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.Controls.Add(this.btn_Adicionar);
-            this.Controls.Add(this.nud_Quantidade);
-            this.Controls.Add(this.lbl_Preco);
-            this.Controls.Add(this.lbl_Descricao);
-            this.Controls.Add(this.lbl_Nome);
-            this.Controls.Add(this.pic_ImagemProduto);
-            this.Name = "ctr_CardProduto";
-            this.Size = new System.Drawing.Size(199, 220);
-            ((System.ComponentModel.ISupportInitialize)(this.pic_ImagemProduto)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nud_Quantidade)).EndInit();
-            this.ResumeLayout(false);
-            this.PerformLayout();
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.White;
+            BorderStyle = BorderStyle.FixedSingle;
+            Controls.Add(btn_Adicionar);
+            Controls.Add(nud_Quantidade);
+            Controls.Add(lbl_Preco);
+            Controls.Add(lbl_Descricao);
+            Controls.Add(lbl_Nome);
+            Controls.Add(pic_ImagemProduto);
+            Margin = new Padding(4, 3, 4, 3);
+            Name = "ctr_CardProduto";
+            Size = new Size(224, 254);
+            ((System.ComponentModel.ISupportInitialize)pic_ImagemProduto).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nud_Quantidade).EndInit();
+            ResumeLayout(false);
+            PerformLayout();
 
         }
 

@@ -42,9 +42,9 @@ namespace FrontBurgerPointTotem
             label7 = new Label();
             panel2 = new Panel();
             panel3 = new Panel();
-            label12 = new Label();
+            lbl_TotalItens = new Label();
             fpl_ItensPedidos = new FlowLayoutPanel();
-            button1 = new Button();
+            btn_ConfirmarPedido = new Button();
             lbl_ValorTotal = new Label();
             label9 = new Label();
             label8 = new Label();
@@ -185,7 +185,7 @@ namespace FrontBurgerPointTotem
             panel2.BackColor = Color.White;
             panel2.Controls.Add(panel3);
             panel2.Controls.Add(fpl_ItensPedidos);
-            panel2.Controls.Add(button1);
+            panel2.Controls.Add(btn_ConfirmarPedido);
             panel2.Controls.Add(lbl_ValorTotal);
             panel2.Controls.Add(label9);
             panel2.Controls.Add(label8);
@@ -200,22 +200,22 @@ namespace FrontBurgerPointTotem
             // panel3
             // 
             panel3.BackColor = Color.FromArgb(238, 241, 245);
-            panel3.Controls.Add(label12);
-            panel3.Location = new Point(294, 20);
+            panel3.Controls.Add(lbl_TotalItens);
+            panel3.Location = new Point(286, 20);
             panel3.Name = "panel3";
-            panel3.Size = new Size(53, 26);
+            panel3.Size = new Size(61, 26);
             panel3.TabIndex = 16;
             // 
-            // label12
+            // lbl_TotalItens
             // 
-            label12.AutoSize = true;
-            label12.Font = new Font("Arial", 9F, FontStyle.Bold);
-            label12.ForeColor = Color.FromArgb(23, 32, 88);
-            label12.Location = new Point(4, 5);
-            label12.Name = "label12";
-            label12.Size = new Size(45, 15);
-            label12.TabIndex = 0;
-            label12.Text = "0 itens";
+            lbl_TotalItens.AutoSize = true;
+            lbl_TotalItens.Font = new Font("Arial", 9F, FontStyle.Bold);
+            lbl_TotalItens.ForeColor = Color.FromArgb(23, 32, 88);
+            lbl_TotalItens.Location = new Point(4, 5);
+            lbl_TotalItens.Name = "lbl_TotalItens";
+            lbl_TotalItens.Size = new Size(45, 15);
+            lbl_TotalItens.TabIndex = 0;
+            lbl_TotalItens.Text = "0 itens";
             // 
             // fpl_ItensPedidos
             // 
@@ -229,30 +229,30 @@ namespace FrontBurgerPointTotem
             fpl_ItensPedidos.TabIndex = 0;
             fpl_ItensPedidos.WrapContents = false;
             // 
-            // button1
+            // btn_ConfirmarPedido
             // 
-            button1.BackColor = Color.FromArgb(27, 118, 80);
-            button1.FlatStyle = FlatStyle.Flat;
-            button1.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            button1.ForeColor = Color.White;
-            button1.Location = new Point(13, 485);
-            button1.Margin = new Padding(4, 3, 4, 3);
-            button1.Name = "button1";
-            button1.Size = new Size(334, 46);
-            button1.TabIndex = 14;
-            button1.Text = "Confirmar pedido";
-            button1.UseVisualStyleBackColor = false;
+            btn_ConfirmarPedido.BackColor = Color.FromArgb(27, 118, 80);
+            btn_ConfirmarPedido.FlatStyle = FlatStyle.Flat;
+            btn_ConfirmarPedido.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            btn_ConfirmarPedido.ForeColor = Color.White;
+            btn_ConfirmarPedido.Location = new Point(13, 485);
+            btn_ConfirmarPedido.Margin = new Padding(4, 3, 4, 3);
+            btn_ConfirmarPedido.Name = "btn_ConfirmarPedido";
+            btn_ConfirmarPedido.Size = new Size(334, 46);
+            btn_ConfirmarPedido.TabIndex = 14;
+            btn_ConfirmarPedido.Text = "Confirmar pedido";
+            btn_ConfirmarPedido.UseVisualStyleBackColor = false;
             // 
             // lbl_ValorTotal
             // 
             lbl_ValorTotal.Font = new Font("Arial Rounded MT Bold", 14F);
             lbl_ValorTotal.ForeColor = Color.Black;
-            lbl_ValorTotal.Location = new Point(200, 442);
+            lbl_ValorTotal.Location = new Point(192, 442);
             lbl_ValorTotal.Margin = new Padding(4, 0, 4, 0);
             lbl_ValorTotal.Name = "lbl_ValorTotal";
             lbl_ValorTotal.Size = new Size(159, 25);
             lbl_ValorTotal.TabIndex = 13;
-            lbl_ValorTotal.Text = "R$ 145,10";
+            lbl_ValorTotal.Text = "R$ 0,00";
             lbl_ValorTotal.TextAlign = ContentAlignment.MiddleRight;
             // 
             // label9
@@ -324,6 +324,7 @@ namespace FrontBurgerPointTotem
             btn_FiltroTodos.TabIndex = 7;
             btn_FiltroTodos.Text = "Todos";
             btn_FiltroTodos.UseVisualStyleBackColor = false;
+            btn_FiltroTodos.Click += btn_FiltroTodos_Click;
             // 
             // btn_FiltroLanches
             // 
@@ -334,6 +335,7 @@ namespace FrontBurgerPointTotem
             btn_FiltroLanches.TabIndex = 8;
             btn_FiltroLanches.Text = "Lanches";
             btn_FiltroLanches.UseVisualStyleBackColor = true;
+            btn_FiltroLanches.Click += btn_FiltroLanches_Click;
             // 
             // btn_FiltroAcompanhamentos
             // 
@@ -344,6 +346,7 @@ namespace FrontBurgerPointTotem
             btn_FiltroAcompanhamentos.TabIndex = 9;
             btn_FiltroAcompanhamentos.Text = "Acompanhamentos";
             btn_FiltroAcompanhamentos.UseVisualStyleBackColor = true;
+            btn_FiltroAcompanhamentos.Click += btn_FiltroAcompanhamentos_Click;
             // 
             // btn_FiltroBebidas
             // 
@@ -354,6 +357,7 @@ namespace FrontBurgerPointTotem
             btn_FiltroBebidas.TabIndex = 10;
             btn_FiltroBebidas.Text = "Bebidas";
             btn_FiltroBebidas.UseVisualStyleBackColor = true;
+            btn_FiltroBebidas.Click += btn_FiltroBebidas_Click;
             // 
             // btn_FiltroSobremesas
             // 
@@ -364,6 +368,7 @@ namespace FrontBurgerPointTotem
             btn_FiltroSobremesas.TabIndex = 11;
             btn_FiltroSobremesas.Text = "Sobremesas";
             btn_FiltroSobremesas.UseVisualStyleBackColor = true;
+            btn_FiltroSobremesas.Click += btn_FiltroSobremesas_Click;
             // 
             // frm_BurgerPointTotem
             // 
@@ -422,12 +427,12 @@ namespace FrontBurgerPointTotem
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label lbl_ValorTotal;
-        private System.Windows.Forms.Button button1;
+        private System.Windows.Forms.Button btn_ConfirmarPedido;
         private System.Windows.Forms.Panel pnl_ItensPedidosVazio;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
         private Panel panel3;
-        private Label label12;
+        private Label lbl_TotalItens;
     }
 }
 
