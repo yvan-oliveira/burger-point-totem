@@ -2,6 +2,7 @@ using BackBurgerPointTotem.Model;
 using BackBurgerPointTotem.Repository;
 using backUrbanPark.Repository;
 using FrontBurgerPointTotem.Parts;
+using System.Drawing.Drawing2D;
 using System.Globalization;
 using static System.Runtime.InteropServices.JavaScript.JSType;
 
@@ -11,7 +12,6 @@ namespace FrontBurgerPointTotem
     {
         private decimal _valorTotal;
         private int _totalItens;
-
         private List<Produto> _todosProdutos = new List<Produto>();
         public List<ctr_CardItemPedido> itensPedidos = new List<ctr_CardItemPedido>();
 
@@ -22,9 +22,26 @@ namespace FrontBurgerPointTotem
 
         private void frm_BurgerPointTotem_Load(object sender, EventArgs e)
         {
-            _todosProdutos = BackBurgerPointTotem.Repository.ProdutoRepository.ListarTodosProdutos();
+            _todosProdutos = ProdutoRepository.ListarTodosProdutos();
             ExibirProdutos(_todosProdutos);
             AtualizarItensPedidos();
+        }
+        private void ExibirProdutos(IEnumerable<Produto> produtos)
+        {
+            flp_Produtos.Controls.Clear();
+
+            if (produtos == null) return;
+
+            foreach (Produto produto in produtos)
+            {
+                if (produto != null)
+                {
+                    produto.IndiceCor = (produto.Id - 1) % 4;
+
+                    ctr_CardProduto cardProduto = new ctr_CardProduto(produto);
+                    flp_Produtos.Controls.Add(cardProduto);
+                }
+            }
         }
 
         public void AtualizarItensPedidos()
@@ -65,22 +82,6 @@ namespace FrontBurgerPointTotem
                 lbl_ValorTotal.Text = "R$ 0,00";
 
                 btn_ConfirmarPedido.BackColor = Color.FromArgb(184, 193, 204);
-            }
-        }
-
-        private void ExibirProdutos(IEnumerable<Produto> produtos)
-        {
-            flp_Produtos.Controls.Clear();
-
-            if (produtos == null) return;
-
-            foreach (Produto produto in produtos)
-            {
-                if (produto != null)
-                {
-                    ctr_CardProduto cardProduto = new ctr_CardProduto(produto);
-                    flp_Produtos.Controls.Add(cardProduto);
-                }
             }
         }
 
@@ -159,60 +160,85 @@ namespace FrontBurgerPointTotem
 
         private void btn_ConfirmarPedido_Click(object sender, EventArgs e)
         {
-            // garante que o valor que vem do lbl no formato R$ 2,50 (str) para decimal com 2 casas
-            if (decimal.TryParse(lbl_ValorTotal.Text, NumberStyles.Currency, CultureInfo.GetCultureInfo("pt-BR"), out decimal valor))
-            {
-                _valorTotal = Math.Round(valor, 2, MidpointRounding.AwayFromZero);
-            }
-
             if (itensPedidos.Count == 0)
             {
                 MessageBox.Show("Adicione um item para confirmar", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
-            Pedido novoPedido = new Pedido(DateTime.Now, _valorTotal);
-
-            int idPedido = PedidoRepository.InserirPedidoComRetornoId(novoPedido);
-
-            if (idPedido == -1)
-            {
-                MessageBox.Show("Erro de Banco de Dados", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return;
-            }
+            decimal total = 0;
 
             foreach (var item in itensPedidos)
             {
-                item.CadastrarItemPedido(idPedido);
+                total += Math.Round(item.Produto.Preco * item.Quantidade, 2, MidpointRounding.AwayFromZero);
+            }
+
+            if (total <= 0)
+            {
+                MessageBox.Show("Valor total inválido", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            Pedido novoPedido = new Pedido(DateTime.Now, total);
+            List<ItemPedido> itens = new List<ItemPedido>();
+            
+            foreach (var item in itensPedidos)
+            {
+                itens.Add(item.CriarItemPedido());
+            }
+
+            int idPedido = PedidoRepository.InserirPedidoCompleto(novoPedido, itens);
+
+            if (idPedido <= 0)
+            {
+                MessageBox.Show("Não foi possível salvar o pedido. Nada foi gravado, tente novamente.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
 
             itensPedidos.Clear();
 
-            MessageBox.Show($"Pedido confirmado com sucesso", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-            MessageBox.Show($"id pedido gerado: {idPedido}", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            MessageBox.Show($"Pedido {idPedido} confirmado com sucesso", "Pedido", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
             AtualizarItensPedidos();
         }
 
         private void pnl_ItensPedidosVazio_Paint(object sender, PaintEventArgs e)
         {
-            e.Graphics.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+            e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
 
-            // Define a área da caixinha tracejada com uma pequena margem interna
+            ArredondarPanel(pnl_ItensPedidosVazio, 18);
+
             Rectangle rect = new Rectangle(
-                5,
-                5,
+                5, 5,
                 pnl_ItensPedidosVazio.Width - 10,
                 pnl_ItensPedidosVazio.Height - 10
             );
 
-            // Cria a caneta cinza com estilo tracejado (DashStyle.Dash)
             using (Pen penTracejada = new Pen(Color.FromArgb(180, 190, 205), 1.5f))
             {
-                penTracejada.DashStyle = System.Drawing.Drawing2D.DashStyle.Dash;
+                penTracejada.DashStyle = DashStyle.Dash;
                 e.Graphics.DrawRectangle(penTracejada, rect);
             }
+        }
+
+        private void pnl_TotalItens_Paint(object sender, PaintEventArgs e)
+        {
+            ArredondarPanel(pnl_TotalItens, 12);
+        }
+
+        private void ArredondarPanel(Panel panel, int raio)
+        {
+            GraphicsPath path = new GraphicsPath();
+
+            path.AddArc(0, 0, raio * 2, raio * 2, 180, 90);
+            path.AddArc(panel.Width - raio * 2, 0, raio * 2, raio * 2, 270, 90);
+            path.AddArc(panel.Width - raio * 2, panel.Height - raio * 2, raio * 2, raio * 2, 0, 90);
+            path.AddArc(0, panel.Height - raio * 2, raio * 2, raio * 2, 90, 90);
+
+            path.CloseFigure();
+
+            panel.Region = new Region(path);
+            path.Dispose();
         }
     }
 }

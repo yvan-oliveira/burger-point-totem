@@ -30,6 +30,7 @@ namespace FrontBurgerPointTotem
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frm_BurgerPointTotem));
             flp_Produtos = new FlowLayoutPanel();
             pnl_Cabecalho = new Panel();
             pictureBox1 = new PictureBox();
@@ -40,25 +41,25 @@ namespace FrontBurgerPointTotem
             label6 = new Label();
             label7 = new Label();
             panel2 = new Panel();
-            panel3 = new Panel();
+            pnl_TotalItens = new Panel();
             lbl_TotalItens = new Label();
-            fpl_ItensPedidos = new FlowLayoutPanel();
-            btn_ConfirmarPedido = new Button();
+            btn_ConfirmarPedido = new BotaoArredondado();
             lbl_ValorTotal = new Label();
             label9 = new Label();
             label8 = new Label();
             pnl_ItensPedidosVazio = new Panel();
             label11 = new Label();
             label10 = new Label();
-            btn_FiltroTodos = new Button();
-            btn_FiltroLanches = new Button();
-            btn_FiltroAcompanhamentos = new Button();
-            btn_FiltroBebidas = new Button();
-            btn_FiltroSobremesas = new Button();
+            fpl_ItensPedidos = new FlowLayoutPanel();
+            btn_FiltroTodos = new BotaoCategoria();
+            btn_FiltroLanches = new BotaoCategoria();
+            btn_FiltroAcompanhamentos = new BotaoCategoria();
+            btn_FiltroBebidas = new BotaoCategoria();
+            btn_FiltroSobremesas = new BotaoCategoria();
             pnl_Cabecalho.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             panel2.SuspendLayout();
-            panel3.SuspendLayout();
+            pnl_TotalItens.SuspendLayout();
             pnl_ItensPedidosVazio.SuspendLayout();
             SuspendLayout();
             // 
@@ -88,7 +89,7 @@ namespace FrontBurgerPointTotem
             // 
             // pictureBox1
             // 
-            pictureBox1.Image = Properties.Resources.logo;
+            pictureBox1.Image = Properties.Resources.ImagemLogo;
             pictureBox1.Location = new Point(34, 29);
             pictureBox1.Name = "pictureBox1";
             pictureBox1.Size = new Size(79, 71);
@@ -159,25 +160,25 @@ namespace FrontBurgerPointTotem
             // label7
             // 
             label7.AutoSize = true;
-            label7.Font = new Font("Arial", 10F);
+            label7.Font = new Font("Arial", 8.26F);
             label7.ForeColor = Color.FromArgb(92, 95, 98);
             label7.Location = new Point(27, 167);
             label7.Margin = new Padding(4, 0, 4, 0);
             label7.Name = "label7";
-            label7.Size = new Size(364, 16);
+            label7.Size = new Size(319, 15);
             label7.TabIndex = 5;
             label7.Text = "Selecione os produtos e informe a quantidade desejada.";
             // 
             // panel2
             // 
             panel2.BackColor = Color.White;
-            panel2.Controls.Add(panel3);
-            panel2.Controls.Add(fpl_ItensPedidos);
+            panel2.Controls.Add(pnl_TotalItens);
             panel2.Controls.Add(btn_ConfirmarPedido);
             panel2.Controls.Add(lbl_ValorTotal);
             panel2.Controls.Add(label9);
             panel2.Controls.Add(label8);
             panel2.Controls.Add(pnl_ItensPedidosVazio);
+            panel2.Controls.Add(fpl_ItensPedidos);
             panel2.Dock = DockStyle.Right;
             panel2.Location = new Point(778, 115);
             panel2.Margin = new Padding(4, 3, 4, 3);
@@ -185,14 +186,15 @@ namespace FrontBurgerPointTotem
             panel2.Size = new Size(362, 653);
             panel2.TabIndex = 6;
             // 
-            // panel3
+            // pnl_TotalItens
             // 
-            panel3.BackColor = Color.FromArgb(238, 241, 245);
-            panel3.Controls.Add(lbl_TotalItens);
-            panel3.Location = new Point(286, 20);
-            panel3.Name = "panel3";
-            panel3.Size = new Size(61, 26);
-            panel3.TabIndex = 16;
+            pnl_TotalItens.BackColor = Color.FromArgb(238, 241, 245);
+            pnl_TotalItens.Controls.Add(lbl_TotalItens);
+            pnl_TotalItens.Location = new Point(286, 20);
+            pnl_TotalItens.Name = "pnl_TotalItens";
+            pnl_TotalItens.Size = new Size(61, 26);
+            pnl_TotalItens.TabIndex = 16;
+            pnl_TotalItens.Paint += pnl_TotalItens_Paint;
             // 
             // lbl_TotalItens
             // 
@@ -204,16 +206,6 @@ namespace FrontBurgerPointTotem
             lbl_TotalItens.Size = new Size(45, 15);
             lbl_TotalItens.TabIndex = 0;
             lbl_TotalItens.Text = "0 itens";
-            // 
-            // fpl_ItensPedidos
-            // 
-            fpl_ItensPedidos.AutoScroll = true;
-            fpl_ItensPedidos.BackgroundImageLayout = ImageLayout.None;
-            fpl_ItensPedidos.Location = new Point(13, 52);
-            fpl_ItensPedidos.Margin = new Padding(0);
-            fpl_ItensPedidos.Name = "fpl_ItensPedidos";
-            fpl_ItensPedidos.Size = new Size(338, 369);
-            fpl_ItensPedidos.TabIndex = 0;
             // 
             // btn_ConfirmarPedido
             // 
@@ -272,7 +264,7 @@ namespace FrontBurgerPointTotem
             pnl_ItensPedidosVazio.Location = new Point(13, 52);
             pnl_ItensPedidosVazio.Margin = new Padding(4, 3, 4, 3);
             pnl_ItensPedidosVazio.Name = "pnl_ItensPedidosVazio";
-            pnl_ItensPedidosVazio.Size = new Size(338, 120);
+            pnl_ItensPedidosVazio.Size = new Size(338, 102);
             pnl_ItensPedidosVazio.TabIndex = 15;
             pnl_ItensPedidosVazio.Paint += pnl_ItensPedidosVazio_Paint;
             // 
@@ -280,7 +272,7 @@ namespace FrontBurgerPointTotem
             // 
             label11.AutoSize = true;
             label11.ForeColor = Color.FromArgb(100, 110, 125);
-            label11.Location = new Point(68, 65);
+            label11.Location = new Point(70, 52);
             label11.Margin = new Padding(4, 0, 4, 0);
             label11.Name = "label11";
             label11.Size = new Size(199, 15);
@@ -292,22 +284,32 @@ namespace FrontBurgerPointTotem
             label10.AutoSize = true;
             label10.BackColor = Color.Transparent;
             label10.ForeColor = Color.FromArgb(100, 110, 125);
-            label10.Location = new Point(85, 32);
+            label10.Location = new Point(92, 28);
             label10.Margin = new Padding(4, 0, 4, 0);
             label10.Name = "label10";
             label10.Size = new Size(155, 15);
             label10.TabIndex = 0;
             label10.Text = "Seu pedido ainda está vazio.";
             // 
+            // fpl_ItensPedidos
+            // 
+            fpl_ItensPedidos.AutoScroll = true;
+            fpl_ItensPedidos.BackgroundImageLayout = ImageLayout.None;
+            fpl_ItensPedidos.Location = new Point(13, 52);
+            fpl_ItensPedidos.Margin = new Padding(0);
+            fpl_ItensPedidos.Name = "fpl_ItensPedidos";
+            fpl_ItensPedidos.Size = new Size(338, 369);
+            fpl_ItensPedidos.TabIndex = 0;
+            // 
             // btn_FiltroTodos
             // 
             btn_FiltroTodos.BackColor = Color.FromArgb(23, 32, 51);
             btn_FiltroTodos.FlatStyle = FlatStyle.Flat;
             btn_FiltroTodos.ForeColor = Color.White;
-            btn_FiltroTodos.Location = new Point(29, 201);
+            btn_FiltroTodos.Location = new Point(27, 195);
             btn_FiltroTodos.Margin = new Padding(4, 3, 4, 3);
             btn_FiltroTodos.Name = "btn_FiltroTodos";
-            btn_FiltroTodos.Size = new Size(88, 27);
+            btn_FiltroTodos.Size = new Size(48, 27);
             btn_FiltroTodos.TabIndex = 7;
             btn_FiltroTodos.Text = "Todos";
             btn_FiltroTodos.UseVisualStyleBackColor = false;
@@ -315,54 +317,58 @@ namespace FrontBurgerPointTotem
             // 
             // btn_FiltroLanches
             // 
+            btn_FiltroLanches.BackColor = Color.White;
             btn_FiltroLanches.FlatStyle = FlatStyle.Flat;
             btn_FiltroLanches.ForeColor = Color.Black;
-            btn_FiltroLanches.Location = new Point(124, 201);
+            btn_FiltroLanches.Location = new Point(83, 195);
             btn_FiltroLanches.Margin = new Padding(4, 3, 4, 3);
             btn_FiltroLanches.Name = "btn_FiltroLanches";
-            btn_FiltroLanches.Size = new Size(88, 27);
+            btn_FiltroLanches.Size = new Size(55, 27);
             btn_FiltroLanches.TabIndex = 8;
             btn_FiltroLanches.Text = "Lanches";
-            btn_FiltroLanches.UseVisualStyleBackColor = true;
+            btn_FiltroLanches.UseVisualStyleBackColor = false;
             btn_FiltroLanches.Click += btn_FiltroLanches_Click;
             // 
             // btn_FiltroAcompanhamentos
             // 
+            btn_FiltroAcompanhamentos.BackColor = Color.White;
             btn_FiltroAcompanhamentos.FlatStyle = FlatStyle.Flat;
             btn_FiltroAcompanhamentos.ForeColor = Color.Black;
-            btn_FiltroAcompanhamentos.Location = new Point(218, 201);
+            btn_FiltroAcompanhamentos.Location = new Point(146, 195);
             btn_FiltroAcompanhamentos.Margin = new Padding(4, 3, 4, 3);
             btn_FiltroAcompanhamentos.Name = "btn_FiltroAcompanhamentos";
-            btn_FiltroAcompanhamentos.Size = new Size(125, 27);
+            btn_FiltroAcompanhamentos.Size = new Size(124, 27);
             btn_FiltroAcompanhamentos.TabIndex = 9;
             btn_FiltroAcompanhamentos.Text = "Acompanhamentos";
-            btn_FiltroAcompanhamentos.UseVisualStyleBackColor = true;
+            btn_FiltroAcompanhamentos.UseVisualStyleBackColor = false;
             btn_FiltroAcompanhamentos.Click += btn_FiltroAcompanhamentos_Click;
             // 
             // btn_FiltroBebidas
             // 
+            btn_FiltroBebidas.BackColor = Color.White;
             btn_FiltroBebidas.FlatStyle = FlatStyle.Flat;
             btn_FiltroBebidas.ForeColor = Color.Black;
-            btn_FiltroBebidas.Location = new Point(350, 201);
+            btn_FiltroBebidas.Location = new Point(278, 195);
             btn_FiltroBebidas.Margin = new Padding(4, 3, 4, 3);
             btn_FiltroBebidas.Name = "btn_FiltroBebidas";
-            btn_FiltroBebidas.Size = new Size(88, 27);
+            btn_FiltroBebidas.Size = new Size(57, 27);
             btn_FiltroBebidas.TabIndex = 10;
             btn_FiltroBebidas.Text = "Bebidas";
-            btn_FiltroBebidas.UseVisualStyleBackColor = true;
+            btn_FiltroBebidas.UseVisualStyleBackColor = false;
             btn_FiltroBebidas.Click += btn_FiltroBebidas_Click;
             // 
             // btn_FiltroSobremesas
             // 
+            btn_FiltroSobremesas.BackColor = Color.White;
             btn_FiltroSobremesas.FlatStyle = FlatStyle.Flat;
             btn_FiltroSobremesas.ForeColor = Color.Black;
-            btn_FiltroSobremesas.Location = new Point(444, 201);
+            btn_FiltroSobremesas.Location = new Point(343, 195);
             btn_FiltroSobremesas.Margin = new Padding(4, 3, 4, 3);
             btn_FiltroSobremesas.Name = "btn_FiltroSobremesas";
-            btn_FiltroSobremesas.Size = new Size(88, 27);
+            btn_FiltroSobremesas.Size = new Size(78, 27);
             btn_FiltroSobremesas.TabIndex = 11;
             btn_FiltroSobremesas.Text = "Sobremesas";
-            btn_FiltroSobremesas.UseVisualStyleBackColor = true;
+            btn_FiltroSobremesas.UseVisualStyleBackColor = false;
             btn_FiltroSobremesas.Click += btn_FiltroSobremesas_Click;
             // 
             // frm_BurgerPointTotem
@@ -381,6 +387,7 @@ namespace FrontBurgerPointTotem
             Controls.Add(label6);
             Controls.Add(pnl_Cabecalho);
             Controls.Add(flp_Produtos);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(4, 3, 4, 3);
             Name = "frm_BurgerPointTotem";
             StartPosition = FormStartPosition.CenterScreen;
@@ -391,8 +398,8 @@ namespace FrontBurgerPointTotem
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
-            panel3.ResumeLayout(false);
-            panel3.PerformLayout();
+            pnl_TotalItens.ResumeLayout(false);
+            pnl_TotalItens.PerformLayout();
             pnl_ItensPedidosVazio.ResumeLayout(false);
             pnl_ItensPedidosVazio.PerformLayout();
             ResumeLayout(false);
@@ -411,20 +418,20 @@ namespace FrontBurgerPointTotem
         private System.Windows.Forms.Label label6;
         private System.Windows.Forms.Label label7;
         private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Button btn_FiltroTodos;
-        private System.Windows.Forms.Button btn_FiltroLanches;
-        private System.Windows.Forms.Button btn_FiltroAcompanhamentos;
-        private System.Windows.Forms.Button btn_FiltroBebidas;
-        private System.Windows.Forms.Button btn_FiltroSobremesas;
+        private BotaoCategoria btn_FiltroTodos;
+        private BotaoCategoria btn_FiltroLanches;
+        private BotaoCategoria btn_FiltroAcompanhamentos;
+        private BotaoCategoria btn_FiltroBebidas;
+        private BotaoCategoria btn_FiltroSobremesas;
         private System.Windows.Forms.FlowLayoutPanel fpl_ItensPedidos;
         private System.Windows.Forms.Label label8;
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label lbl_ValorTotal;
-        private System.Windows.Forms.Button btn_ConfirmarPedido;
+        private BotaoArredondado btn_ConfirmarPedido;
         private System.Windows.Forms.Panel pnl_ItensPedidosVazio;
         private System.Windows.Forms.Label label10;
         private System.Windows.Forms.Label label11;
-        private Panel panel3;
+        private Panel pnl_TotalItens;
         private Label lbl_TotalItens;
         private PictureBox pictureBox1;
     }

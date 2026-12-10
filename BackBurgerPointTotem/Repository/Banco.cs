@@ -46,57 +46,46 @@ public static class Banco
     }
 
     /// <summary>
-    /// Executa comandos que modificam dados (INSERT, UPDATE, DELETE).
-    /// Retorna a quantidade de linhas afetadas ou -1 em caso de erro.
+    /// Executa o comando do pedido e os comandos dos itens na mesma transação.
+    /// Retorna o id do pedido ou -1 se algo falhar (nesse caso nada é gravado).
     /// </summary>
-    public static int ExecutarComando(MySqlCommand command)
+    public static int ExecutarPedidoComItens(MySqlCommand cmdPedido, List<MySqlCommand> cmdsItens)
     {
         using (var conexao = new MySqlConnection(stringDeConexao))
         {
-            // Associa o comando à conexão aberta
-            command.Connection = conexao;
-
             try
             {
                 conexao.Open();
 
-                // ExecuteNonQuery executa a instrução e retorna o número de linhas alteradas
-                return command.ExecuteNonQuery();
-            }
-            catch (MySqlException ex)
-            {
-                Console.WriteLine($"Erro de Banco de Dados: {ex.Message}");
-                return -1;
-            }
-        }
-    }
+                using (var transacao = conexao.BeginTransaction())
+                {
+                    // 1) pedido
+                    cmdPedido.Connection = conexao;
+                    cmdPedido.Transaction = transacao;
 
-    /// <summary>
-    /// Executa comandos (geralmente INSERT) e retorna o ID gerado automaticamente pela tabela.
-    /// </summary>
-    public static int ExecutarComandoRetornandoId(MySqlCommand command)
-    {
-        using (var conexao = new MySqlConnection(stringDeConexao))
-        {
-            command.Connection = conexao;
+                    int idPedido = Convert.ToInt32(cmdPedido.ExecuteScalar());
 
-            try
-            {
-                conexao.Open();
+                    if (idPedido <= 0)
+                    {
+                        return -1; // sem Commit, nada é gravado
+                    }
 
-                // ExecuteScalar pega apenas o primeiro valor retornado pela consulta (ex: SELECT LAST_INSERT_ID())
-                object objRetorno = command.ExecuteScalar();
+                    // 2) itens, usando o id que acabou de ser gerado
+                    foreach (var cmdItem in cmdsItens)
+                    {
+                        cmdItem.Connection = conexao;
+                        cmdItem.Transaction = transacao;
+                        cmdItem.Parameters["@p_id_pedido"].Value = idPedido;
 
-                // Valida se o retorno não é nulo (nem nulo do C# e nem DBNull do banco)
-                if (objRetorno != null && objRetorno != DBNull.Value)
-                {   
-                    // Converte o resultado para inteiro com segurança
-                    return Convert.ToInt32(objRetorno);
+                        cmdItem.ExecuteNonQuery();
+                    }
+
+                    // 3) só chega aqui se tudo deu certo
+                    transacao.Commit();
+                    return idPedido;
                 }
-
-                return 0;
             }
-            catch (MySqlException ex)
+            catch (Exception ex)
             {
                 Console.WriteLine($"Erro de Banco de Dados: {ex.Message}");
                 return -1;

@@ -22,6 +22,8 @@ namespace BackBurgerPointTotem.Model
         public string Categoria { get => _categoria; set => _categoria = value; }
         public string ImagemUrl { get => _imagemUrl; set => _imagemUrl = value; }
 
+        public int IndiceCor { get; set; }
+
         public Produto(int id, string nome, string descricao, decimal preco, string categoria, string imagemUrl)
         {
             Id = id;

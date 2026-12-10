@@ -12,22 +12,19 @@ namespace BackBurgerPointTotem.Repository
 {
     public class ItemPedidoRepository
     {
-        public static int InserirItemPedido(ItemPedido item)
+        public static MySqlCommand CriarComandoInserirItem(ItemPedido item)
         {
-            string sql = "sp_inserir_item_pedido";
+            var cmd = new MySqlCommand("sp_inserir_item_pedido");
+            cmd.CommandType = CommandType.StoredProcedure;
 
-            using (var cmd = new MySqlCommand(sql))
-            {
-                cmd.CommandType = CommandType.StoredProcedure;
+            // o id do pedido ainda não existe, o Banco troca pelo valor real
+            cmd.Parameters.AddWithValue("@p_id_pedido", 0);
+            cmd.Parameters.AddWithValue("@p_id_produto", item.ProdutoId);
+            cmd.Parameters.AddWithValue("@p_quantidade", item.Quantidade);
+            cmd.Parameters.AddWithValue("@p_preco_unitario", item.PrecoUnitario);
+            cmd.Parameters.AddWithValue("@p_subtotal", item.Subtotal);
 
-                cmd.Parameters.AddWithValue("@p_id_pedido", item.PedidoId);
-                cmd.Parameters.AddWithValue("@p_id_produto", item.ProdutoId);
-                cmd.Parameters.AddWithValue("@p_quantidade", item.Quantidade);
-                cmd.Parameters.AddWithValue("@p_preco_unitario", item.PrecoUnitario);
-                cmd.Parameters.AddWithValue("@p_subtotal", item.Subtotal);
-
-                return Banco.ExecutarComando(cmd);
-            }
+            return cmd;
         }
     }
 }

@@ -24,11 +24,11 @@ namespace FrontBurgerPointTotem.Parts
             InitializeComponent();
         }
 
-        public ctr_CardItemPedido(Produto produto, string quantidadeProduto)
+        public ctr_CardItemPedido(Produto produto, int quantidade)
         {
             InitializeComponent();
             Produto = produto;
-            Quantidade = Convert.ToInt32(quantidadeProduto);
+            Quantidade = quantidade;
         }
 
 
@@ -37,18 +37,11 @@ namespace FrontBurgerPointTotem.Parts
             AtualizarExibicao();
         }
 
-        public void CadastrarItemPedido(int idPedido)
+        public ItemPedido CriarItemPedido()
         {
-            // obtem o subtotal arredondado com 2 casas decimais
-            decimal subtotal = Math.Round(
-                    Produto.Preco * Quantidade,
-                    2,
-                    MidpointRounding.AwayFromZero
-                );
+            decimal subtotal = Math.Round(Produto.Preco * Quantidade, 2, MidpointRounding.AwayFromZero);
 
-            ItemPedido itemPedido = new ItemPedido(idPedido, Produto.Id, Quantidade, Produto.Preco, subtotal);
-
-            ItemPedidoRepository.InserirItemPedido(itemPedido);
+            return new ItemPedido(0, Produto.Id, Quantidade, Produto.Preco, subtotal);
         }
 
         private void AtualizarExibicao()
@@ -83,6 +76,7 @@ namespace FrontBurgerPointTotem.Parts
 
         private void btn_Mais_Click(object sender, EventArgs e)
         {
+            if (Quantidade >= 99) return;
             AlterarQuantidade(1);
         }
 

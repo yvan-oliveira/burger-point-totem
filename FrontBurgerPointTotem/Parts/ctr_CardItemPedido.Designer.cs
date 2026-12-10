@@ -52,12 +52,13 @@
             // 
             lbl_Subtotal.AutoSize = true;
             lbl_Subtotal.Font = new Font("Arial Rounded MT Bold", 10.25F);
-            lbl_Subtotal.Location = new Point(241, 19);
+            lbl_Subtotal.Location = new Point(246, 19);
             lbl_Subtotal.Margin = new Padding(4, 0, 4, 0);
             lbl_Subtotal.Name = "lbl_Subtotal";
             lbl_Subtotal.Size = new Size(35, 16);
             lbl_Subtotal.TabIndex = 1;
             lbl_Subtotal.Text = "0,00";
+            lbl_Subtotal.TextAlign = ContentAlignment.MiddleLeft;
             // 
             // lbl_DetalhesQuantidade
             // 
@@ -108,10 +109,10 @@
             // panel1
             // 
             panel1.BackColor = Color.FromArgb(237, 240, 244);
-            panel1.Location = new Point(7, 91);
+            panel1.Location = new Point(9, 91);
             panel1.Margin = new Padding(4, 3, 4, 3);
             panel1.Name = "panel1";
-            panel1.Size = new Size(321, 1);
+            panel1.Size = new Size(330, 1);
             panel1.TabIndex = 6;
             // 
             // ctr_CardItemPedido

@@ -33,7 +33,7 @@
             lbl_Descricao = new Label();
             lbl_Preco = new Label();
             nud_Quantidade = new NumericUpDown();
-            btn_Adicionar = new Button();
+            btn_Adicionar = new BotaoArredondado();
             ((System.ComponentModel.ISupportInitialize)pic_ImagemProduto).BeginInit();
             ((System.ComponentModel.ISupportInitialize)nud_Quantidade).BeginInit();
             SuspendLayout();
@@ -85,8 +85,9 @@
             // nud_Quantidade
             // 
             nud_Quantidade.Font = new Font("Segoe UI", 10F);
-            nud_Quantidade.Location = new Point(15, 219);
+            nud_Quantidade.Location = new Point(15, 211);
             nud_Quantidade.Margin = new Padding(4, 3, 4, 3);
+            nud_Quantidade.Maximum = new decimal(new int[] { 99, 0, 0, 0 });
             nud_Quantidade.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nud_Quantidade.Name = "nud_Quantidade";
             nud_Quantidade.Size = new Size(42, 25);
@@ -101,7 +102,7 @@
             btn_Adicionar.FlatStyle = FlatStyle.Flat;
             btn_Adicionar.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btn_Adicionar.ForeColor = Color.Black;
-            btn_Adicionar.Location = new Point(65, 219);
+            btn_Adicionar.Location = new Point(65, 209);
             btn_Adicionar.Margin = new Padding(4, 3, 4, 3);
             btn_Adicionar.Name = "btn_Adicionar";
             btn_Adicionar.Size = new Size(145, 29);
@@ -115,7 +116,6 @@
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = Color.White;
-            BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(btn_Adicionar);
             Controls.Add(nud_Quantidade);
             Controls.Add(lbl_Preco);
@@ -124,7 +124,8 @@
             Controls.Add(pic_ImagemProduto);
             Margin = new Padding(4, 3, 4, 3);
             Name = "ctr_CardProduto";
-            Size = new Size(224, 254);
+            Size = new Size(226, 256);
+            Paint += ctr_CardProduto_Paint;
             ((System.ComponentModel.ISupportInitialize)pic_ImagemProduto).EndInit();
             ((System.ComponentModel.ISupportInitialize)nud_Quantidade).EndInit();
             ResumeLayout(false);
@@ -138,7 +139,7 @@
         private System.Windows.Forms.Label lbl_Nome;
         private System.Windows.Forms.Label lbl_Descricao;
         private System.Windows.Forms.Label lbl_Preco;
-        private System.Windows.Forms.Button btn_Adicionar;
+        private BotaoArredondado btn_Adicionar;
         private System.Windows.Forms.NumericUpDown nud_Quantidade;
     }
 }

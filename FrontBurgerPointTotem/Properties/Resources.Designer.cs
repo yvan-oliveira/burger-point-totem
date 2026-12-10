@@ -61,11 +61,21 @@ namespace FrontBurgerPointTotem.Properties {
         }
         
         /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Byte[].
+        /// </summary>
+        internal static byte[] IconeLogo {
+            get {
+                object obj = ResourceManager.GetObject("IconeLogo", resourceCulture);
+                return ((byte[])(obj));
+            }
+        }
+        
+        /// <summary>
         ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
         /// </summary>
-        internal static System.Drawing.Bitmap logo {
+        internal static System.Drawing.Bitmap ImagemLogo {
             get {
-                object obj = ResourceManager.GetObject("logo", resourceCulture);
+                object obj = ResourceManager.GetObject("ImagemLogo", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }
