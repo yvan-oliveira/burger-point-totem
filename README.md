@@ -142,6 +142,8 @@ O processo é simples e exige apenas alguns comandos, pois o projeto já está p
 
 No terminal integrado do Visual Studio Code, certifique-se de que o diretório atual seja a pasta `BackBurgerPointTotem`, responsável pela conexão com o banco de dados.
 
+Em seguida, execute o comando abaixo:
+
 ```bash
 dotnet restore
 ```
@@ -191,7 +193,7 @@ Após realizar essas etapas, está tudo pronto e a aplicação já pode ser exec
 
 ## Execução e Capturas de Tela
 
-Após concluir as configurações anteriores, defina o projeto **FrontBurgerPointTotem** como padrão para ser executado e pressione F5 para executar.
+Após concluir as configurações anteriores, defina o projeto `FrontBurgerPointTotem` como padrão para ser executado e pressione F5 para executar.
 
 Abaixo estão algumas capturas de tela que demonstram o funcionamento da aplicação:
 
