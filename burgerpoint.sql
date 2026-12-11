@@ -20,7 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `burgerpoint`
 --
-CREATE DATABASE IF NOT EXISTS `burgerpoint` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_uca1400_ai_ci;
+DROP DATABASE IF EXISTS `burgerpoint`;
+CREATE DATABASE `burgerpoint` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_uca1400_ai_ci;
 USE `burgerpoint`;
 
 DELIMITER $$
