@@ -191,7 +191,7 @@ Após realizar essas etapas, está tudo pronto e a aplicação já pode ser exec
 
 ## Execução e Capturas de Tela
 
-Após concluir as configurações anteriores, execute o projeto pelo Visual Studio.
+Após concluir as configurações anteriores, defina o projeto **FrontBurgerPointTotem** como padrão para ser executado e pressione F5 para executar.
 
 Abaixo estão algumas capturas de tela que demonstram o funcionamento da aplicação:
 
@@ -206,17 +206,9 @@ Demonstra a inclusão de produtos, filtro sendo aplicado, alteração de quantid
 <img width="1135" height="784" alt="image" src="https://github.com/user-attachments/assets/6b54cf03-8baf-489a-9eca-dc418f821fc7" />
 
 ### Confirmação da Venda
-Apresenta a confirmação após a finalização e o registro do pedido no banco de dados.
+Apresenta a confirmação após a finalização e o id gerado do pedido no banco de dados.
 
 <img width="1130" height="790" alt="Captura de tela 2026-12-11 131840" src="https://github.com/user-attachments/assets/105017e0-a2f6-4f03-93ee-bdb1bcce9367" />
-
-## Tabela de Pedido
-
-<img width="225" height="54" alt="Captura de tela 2026-12-11 132003" src="https://github.com/user-attachments/assets/ed7f9053-a253-4136-a422-7159998d3d88" />
-
-## Tabela de itens_pedidos
-
-<img width="387" height="189" alt="Captura de tela 2026-12-11 131946" src="https://github.com/user-attachments/assets/31a16899-f1ad-45e6-a095-4ea552648a97" />
 
 
 
