@@ -1,18 +1,30 @@
-﻿using MySqlConnector;
+﻿using BackBurgerPointTotem;
+using Microsoft.Extensions.Configuration;
+using MySqlConnector;
 using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Configuration;
 
 namespace backUrbanPark.Repository;
 
 public static class Banco
 {
     // String de conexão com os dados do servidor MySQL/MariaDB
-    private static readonly string stringDeConexao = "Server=127.0.0.1;Port=3306;Database=burgerpoint;Uid=admin;Pwd=12345678;SslMode=None;Connection Timeout=15";
 
+    private static readonly IConfiguration configuracao =
+        new ConfigurationBuilder()
+            .AddUserSecrets<Program>()
+            .Build();
+
+    private static readonly string stringDeConexao =
+        configuracao.GetConnectionString("DefaultConnection")
+        ?? throw new InvalidOperationException(
+            "String de conexão não encontrada."
+        );
     /// <summary>
     /// Testa a conexão com o banco de dados e exibe a versão atual.
     /// </summary>
