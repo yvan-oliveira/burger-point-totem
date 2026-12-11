@@ -1,3 +1,40 @@
+# BurgerPoint Totem
+
+### Sistema de Autoatendimento para Lanchonetes
+
+Projeto desenvolvido individualmente, desde a concepção até a implementação, como parte do meu processo de aprendizado em desenvolvimento de sistemas.
+
+**Orientações:** Para executar o projeto corretamente, consulte as instruções de instalação, configuração e utilização descritas neste README.
+
+## Objetivo do Projeto
+
+O BurgerPoint é um projeto acadêmico desenvolvido com o objetivo de simular um sistema de totem de autoatendimento para uma lanchonete.
+
+A proposta é permitir que o cliente consulte o cardápio, selecione produtos, escolha quantidades, monte seu pedido e finalize a compra sem depender de um atendente.
+
+Durante o desenvolvimento, o projeto busca reforçar os conhecimentos adquiridos em C#, Windows Forms, Programação Orientada a Objetos, UserControls, eventos e integração com banco de dados.
+
+Além disso, proporcionou a oportunidade de aprender e aplicar conceitos que não haviam sido abordados diretamente no curso, como o uso de **User Secrets** para armazenar credenciais fora do código-fonte e o armazenamento e gerenciamento de caminhos de imagens no banco de dados.
+
+O desenvolvimento também busca estimular a autonomia, a resolução de problemas e a capacidade de pesquisar e aplicar novas soluções durante a construção de uma aplicação desktop.
+
+## Tecnologias e Ferramentas Utilizadas
+
+### Linguagens e Frameworks
+- **C#** — Linguagem utilizada no desenvolvimento da aplicação.
+- **.NET 8** — Plataforma utilizada para executar e desenvolver os projetos.
+- **Windows Forms** — Tecnologia utilizada na construção das interfaces gráficas.
+
+### Banco de Dados
+- **MariaDB** — Sistema de gerenciamento de banco de dados relacional utilizado para armazenar os dados da aplicação.
+- **MySQL Workbench** — Ferramenta utilizada para administrar o banco de dados e executar scripts SQL.
+- **MySqlConnector** — Biblioteca .NET utilizada para estabelecer a comunicação entre a aplicação C# e o MariaDB.
+
+### Ferramentas e Configurações
+- **Visual Studio** — Ambiente de desenvolvimento utilizado para escrever, executar e depurar o código.
+- **Git e GitHub** — Utilizados para controle de versão e hospedagem do repositório.
+- **User Secrets** — Recurso utilizado para armazenar a string de conexão fora do código-fonte.
+
 ## Clonando e Abrindo o Projeto
 
 Siga os passos abaixo para baixar o repositório do GitHub e abrir a solução no Visual Studio.
@@ -151,3 +188,19 @@ private static readonly string stringDeConexao =
 O método `AddUserSecrets<Program>()` carrega os segredos locais, enquanto `GetConnectionString("DefaultConnection")` recupera a string cadastrada. Caso a string não seja encontrada, uma `InvalidOperationException` será lançada, informando que a conexão não foi configurada.
 
 Após realizar essas etapas, está tudo pronto e a aplicação já pode ser executada normalmente.
+
+## Execução e Capturas de Tela
+
+Após concluir as configurações anteriores, execute o projeto pelo Visual Studio.
+
+Abaixo estão algumas capturas de tela que demonstram o funcionamento da aplicação:
+
+### Cardápio
+Exibe os produtos disponíveis para seleção.
+
+
+### Pedido Montado
+Demonstra a inclusão de produtos, alteração de quantidades e atualização do valor total.
+
+### Confirmação da Venda
+Apresenta a confirmação após a finalização e o registro do pedido no banco de dados.
