@@ -1,3 +1,57 @@
+## Clonando e Abrindo o Projeto
+
+Siga os passos abaixo para baixar o repositório do GitHub e abrir a solução no Visual Studio.
+
+### 1. Escolher o local de instalação
+
+Primeiramente, escolha uma pasta no seu computador onde deseja armazenar o projeto.
+
+Abra essa pasta pelo Explorador de Arquivos do Windows e clique com o botão direito em uma área vazia.
+
+### 2. Abrir o Git Bash
+
+No menu de contexto, siga uma das opções disponíveis:
+
+- **Windows 11:** clique em `Mostrar mais opções` e selecione `Open Git Bash here`.
+- **Outras versões:** selecione diretamente `Open Git Bash here`, caso esteja disponível.
+
+Isso abrirá o Git Bash diretamente no diretório escolhido.
+
+### 3. Clonar o repositório
+
+Com o Git Bash aberto, execute o comando:
+
+```bash
+git clone https://github.com/yvan-oliveira/burger-point-totem.git
+```
+
+Esse comando baixa todos os arquivos do repositório e cria automaticamente uma pasta chamada `burger-point-totem` no local escolhido.
+
+### 4. Acessar a pasta do projeto
+
+Após executar o comando, feche o Git Bash e retorne ao Explorador de Arquivos.
+
+No local escolhido inicialmente, você encontrará a pasta `burger-point-totem`. Abra-a com dois cliques.
+
+### 5. Abrir a solução no Visual Studio
+
+Dentro da pasta `burger-point-totem`, localize o arquivo:
+
+`BurgerPointTotem.slnx`
+
+Dê **dois cliques com o botão esquerdo do mouse** sobre ele para abrir a solução no Visual Studio.
+
+A solução contém os projetos Front-end e Back-end do BurgerPoint.
+
+### 6. Próximas configurações
+
+Com o projeto aberto, siga as demais instruções deste README para:
+
+- Configurar o banco de dados utilizando o MySQL Workbench.
+- Configurar a string de conexão utilizando User Secrets.
+
+Após concluir essas etapas, o ambiente estará configurado para executar o projeto.
+
 ## Configuração do Banco de Dados
 
 O projeto disponibiliza um script SQL responsável por criar e configurar automaticamente o banco de dados `burgerpoint`, incluindo suas tabelas, procedures, relacionamentos e produtos iniciais.
@@ -49,7 +103,7 @@ O processo é simples e exige apenas alguns comandos, pois o projeto já está p
 
 ### 1. Restaurar os pacotes
 
-No terminal, certifique-se de que o diretório atual seja o do projeto responsável pela conexão com o banco de dados.
+No terminal do Visual Studio Code, certifique-se de que o diretório atual seja o do projeto responsável pela conexão com o banco de dados.
 
 ```bash
 dotnet restore
