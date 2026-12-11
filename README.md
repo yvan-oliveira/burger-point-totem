@@ -140,7 +140,7 @@ O processo é simples e exige apenas alguns comandos, pois o projeto já está p
 
 ### 1. Restaurar os pacotes
 
-No terminal do Visual Studio Code, certifique-se de que o diretório atual seja o do projeto responsável pela conexão com o banco de dados.
+No terminal integrado do Visual Studio Code, certifique-se de que o diretório atual seja a pasta `BackBurgerPointTotem`, responsável pela conexão com o banco de dados.
 
 ```bash
 dotnet restore
